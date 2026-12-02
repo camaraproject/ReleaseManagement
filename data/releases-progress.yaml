@@ -1,6 +1,6 @@
 metadata:
-  last_updated: '2026-11-27T12:49:46Z'
-  last_checked: '2026-11-27T12:49:46Z'
+  last_updated: '2026-12-01T21:37:37Z'
+  last_checked: '2026-12-01T21:37:37Z'
   releases_master_updated: '2026-11-24T21:56:57.905Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
@@ -2196,7 +2196,7 @@ progress:
       codeowner_checked: 3
       codeowner_total: 3
       ready_for_review: true
-      rm_checked: 1
+      rm_checked: 3
       rm_total: 6
     draft_release: null
     release_issue:
