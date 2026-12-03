@@ -1,6 +1,6 @@
 metadata:
-  last_updated: '2026-12-01T21:37:37Z'
-  last_checked: '2026-12-01T21:37:37Z'
+  last_updated: '2026-12-03T02:44:07Z'
+  last_checked: '2026-12-03T02:44:07Z'
   releases_master_updated: '2026-11-24T21:56:57.905Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
@@ -8,7 +8,7 @@ metadata:
   repos_new: 0
   repos_with_plan: 64
   repos_fully_onboarded: 46
-  repos_with_release_issue: 8
+  repos_with_release_issue: 7
 meta_releases:
 - name: Fall24
   total_apis: 25
@@ -3317,28 +3317,12 @@ progress:
     - ClownsAlbert
     - ChuanyuChen
     - DanXu-ChinaTelecom
-  state: snapshot_active
+  state: published
   artifacts:
-    snapshot_branch: release-snapshot/r2.2-6e4f327
-    release_pr:
-      number: 52
-      state: open
-      url: https://github.com/camaraproject/SubscriptionStatus/pull/52
-      created_at: '2026-11-16T08:20:29Z'
-      assignees:
-      - eric-murray
-      review_decision: APPROVED
-      codeowner_approved: false
-      codeowner_checked: 3
-      codeowner_total: 3
-      ready_for_review: true
-      rm_checked: 6
-      rm_total: 6
+    snapshot_branch: null
+    release_pr: null
     draft_release: null
-    release_issue:
-      number: 46
-      url: https://github.com/camaraproject/SubscriptionStatus/issues/46
-      created_at: '2026-10-23T09:07:40Z'
+    release_issue: null
     review_history:
       discarded_count: 1
       last_reviewers: []
@@ -3370,6 +3354,11 @@ progress:
       api_version: 0.2.0-rc.1
   snapshot_api_versions:
     subscription-status: 0.2.0-rc.2
+  warnings:
+  - code: W003
+    message: Release r2.2 has been published. Milestone data will be updated in the
+      next 24 hours.
+    severity: warning
 - repository: Tenure
   github_url: https://github.com/camaraproject/Tenure
   release_track: meta-release
