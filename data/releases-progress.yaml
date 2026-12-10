@@ -1,6 +1,6 @@
 metadata:
-  last_updated: '2026-12-05T12:18:01Z'
-  last_checked: '2026-12-05T12:18:01Z'
+  last_updated: '2026-12-09T17:04:08Z'
+  last_checked: '2026-12-09T17:04:08Z'
   releases_master_updated: '2026-12-03T01:01:11.725Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
@@ -8,7 +8,7 @@ metadata:
   repos_new: 0
   repos_with_plan: 64
   repos_fully_onboarded: 46
-  repos_with_release_issue: 7
+  repos_with_release_issue: 6
 meta_releases:
 - name: Fall24
   total_apis: 25
@@ -900,28 +900,12 @@ progress:
     main_contacts:
     - ALIIQBAL786
     - usmanTheCoder
-  state: snapshot_active
+  state: published
   artifacts:
-    snapshot_branch: release-snapshot/r1.1-7b55f0a
-    release_pr:
-      number: 28
-      state: open
-      url: https://github.com/camaraproject/DeviceAuthenticity/pull/28
-      created_at: '2026-10-16T08:54:42Z'
-      assignees:
-      - tanjadegroot
-      review_decision: APPROVED
-      codeowner_approved: true
-      codeowner_checked: 3
-      codeowner_total: 3
-      ready_for_review: true
-      rm_checked: 6
-      rm_total: 6
+    snapshot_branch: null
+    release_pr: null
     draft_release: null
-    release_issue:
-      number: 21
-      url: https://github.com/camaraproject/DeviceAuthenticity/issues/21
-      created_at: '2026-10-13T09:54:30Z'
+    release_issue: null
     review_history:
       discarded_count: 2
       last_reviewers: []
@@ -945,6 +929,11 @@ progress:
       apis: []
   snapshot_api_versions:
     device-authenticity: 0.1.0-alpha.1
+  warnings:
+  - code: W003
+    message: Release r1.1 has been published. Milestone data will be updated in the
+      next 24 hours.
+    severity: warning
 - repository: DeviceDataVolume
   github_url: https://github.com/camaraproject/DeviceDataVolume
   release_track: meta-release
@@ -1479,13 +1468,14 @@ progress:
       state: open
       url: https://github.com/camaraproject/EdgeApplicationManagement/pull/116
       created_at: '2026-11-26T10:33:27Z'
-      assignees: []
+      assignees:
+      - hdamker
       review_decision: null
       codeowner_approved: false
       codeowner_checked: 3
       codeowner_total: 3
       ready_for_review: true
-      rm_checked: 0
+      rm_checked: 1
       rm_total: 6
     draft_release: null
     release_issue:
