@@ -1,7 +1,7 @@
 metadata:
-  last_updated: '2026-12-09T17:04:08Z'
-  last_checked: '2026-12-09T17:04:08Z'
-  releases_master_updated: '2026-12-03T01:01:11.725Z'
+  last_updated: '2026-12-11T19:54:10Z'
+  last_checked: '2026-12-11T19:54:10Z'
+  releases_master_updated: '2026-12-10T05:51:53.186Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
   repos_scanned: 64
@@ -913,12 +913,14 @@ progress:
       last_closed_at: '2026-10-16T08:52:58Z'
   published_context:
     latest_public_release: null
-    newest_pre_release: null
+    newest_pre_release: r1.1
   cycle_releases:
     m1:
-      release_tag: null
-      release_date: null
-      apis: []
+      release_tag: r1.1
+      release_date: '2026-12-09T05:13:59Z'
+      apis:
+      - api_name: device-authenticity
+        api_version: 0.1.0-alpha.1
     m3:
       release_tag: null
       release_date: null
@@ -927,13 +929,14 @@ progress:
       release_tag: null
       release_date: null
       apis: []
+  last_published:
+    release_tag: r1.1
+    release_date: '2026-12-09T05:13:59Z'
+    apis:
+    - api_name: device-authenticity
+      api_version: 0.1.0-alpha.1
   snapshot_api_versions:
     device-authenticity: 0.1.0-alpha.1
-  warnings:
-  - code: W003
-    message: Release r1.1 has been published. Milestone data will be updated in the
-      next 24 hours.
-    severity: warning
 - repository: DeviceDataVolume
   github_url: https://github.com/camaraproject/DeviceDataVolume
   release_track: meta-release
