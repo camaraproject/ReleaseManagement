@@ -1,6 +1,6 @@
 # API version ICM-compatibility
 
-# Table of Contents
+This document helps API Sub Projects to document the minimum ICM version of their API version in order to enable ICM-compatibility management.
 
 1 [Minimum ICM version](#1-minimum-icm-version)  
 2 [API Sub Project responsibilities](#2-api-sub-project-responsibilities)  
