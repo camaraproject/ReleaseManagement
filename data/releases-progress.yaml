@@ -1,14 +1,14 @@
 metadata:
-  last_updated: '2026-12-13T18:05:00Z'
-  last_checked: '2026-12-13T18:05:00Z'
+  last_updated: '2026-12-14T19:44:02Z'
+  last_checked: '2026-12-14T19:44:02Z'
   releases_master_updated: '2026-12-10T05:51:53.186Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
   repos_scanned: 64
   repos_new: 0
   repos_with_plan: 64
-  repos_fully_onboarded: 46
-  repos_with_release_issue: 6
+  repos_fully_onboarded: 47
+  repos_with_release_issue: 7
 meta_releases:
 - name: Fall24
   total_apis: 25
@@ -1412,24 +1412,27 @@ progress:
   github_url: https://github.com/camaraproject/DeviceVisitLocation
   release_track: independent
   target_release_tag: r1.1
-  target_release_type: none
+  target_release_type: pre-release-alpha
   dependencies:
-    commonalities_release: r3.4
-    identity_consent_management_release: r3.3
+    commonalities_release: r4.4
+    identity_consent_management_release: r4.2
   apis:
-  - api_name: placeholder-entry
+  - api_name: device-visit-location
     target_api_version: 0.1.0
-    target_api_status: draft
+    target_api_status: alpha
     main_contacts:
     - chinaunicomyangfan
     - ChinaUnicomXiaoDongrui
     - FabrizioMoggio
-  state: not_planned
+  state: planned
   artifacts:
     snapshot_branch: null
     release_pr: null
     draft_release: null
-    release_issue: null
+    release_issue:
+      number: 25
+      url: https://github.com/camaraproject/DeviceVisitLocation/issues/25
+      created_at: '2026-12-14T01:35:30Z'
     review_history: null
   published_context:
     latest_public_release: null
@@ -1473,12 +1476,12 @@ progress:
       created_at: '2026-11-26T10:33:27Z'
       assignees:
       - hdamker
-      review_decision: null
+      review_decision: CHANGES_REQUESTED
       codeowner_approved: false
       codeowner_checked: 3
       codeowner_total: 3
       ready_for_review: true
-      rm_checked: 1
+      rm_checked: 3
       rm_total: 6
     draft_release: null
     release_issue:
