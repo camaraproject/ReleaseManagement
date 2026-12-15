@@ -3,50 +3,42 @@
 # Table of Contents
 
 1 [Minimum ICM version](#1-minimum-icm-version)  
-2 [ICM governance responsibilities](#2-icm-governance-responsibilities)  
-3 [API designer responsibilities](#3-api-designer-responsibilities)  
-4 [Determining the x-camara-min-icm value](#4-determining-the-x-camara-min-icm-value)  
-5 [CAMARA validation support](#5-camara-validation-support)
+2 [API Sub Project responsibilities](#2-api-sub-project-responsibilities)  
+3 [Determining the x-camara-min-icm value](#3-determining-the-x-camara-min-icm-value)  
+4 [CAMARA validation support](#4-camara-validation-support)
  
 
 # 1 Minimum ICM version
 
-An API version declares its minimum ICM version via the `x-camara-min-icm` field in its API definition:
+An API version declares its minimum ICM version via the `x-camara-min-icm` field in its API definition (under the `x-camara-commonalities` field):
 
 ```yaml
 info:
-  # The version of the CAMARA Identity and Consent Management (ICM)
-  # specification that this API definition is built against.
+  x-camara-commonalities: 0.9.0
   # This API version is compatible with higher ICM versions with the same major version number.
-  x-camara-min-icm: 1.2.0
+  x-camara-min-icm: 1.0.0
 ```
 
-This declared ICM version is the lowest ICM version on which the API definition relies and which is Supported at the time of public release of this API version.
+This declared ICM version is the lowest ICM version that the API definition relies on and that is Supported at the time of public release of this API version.
 
 - The value of the `x-camara-min-icm` field MUST be a SemVer valid ICM version.
 - It identifies the ICM version that this API is initially compatible with by design (e.g., `1.2.0`). The API version is guaranteed ICM-compatible with any higher ICM version that has the same major version number. ICM-compatibility with different higher major ICM versions MUST be assessed at ICM version public release and MAY be extended on governance decision as described below.
 - The value is fixed at API public release. It never changes after the API version is released.
 
-# 2 ICM governance responsibilities 
-
-When a new major ICM version is publicly released, the ICM-compatibility of each API version in the ICM-compatibility matrix with respect to this new ICM version needs to be assessed and agreed by governance:
-- for API versions that do not rely on impacted ICM design info, based on positive API designer assessment (see below), ICM-compatibility is granted through an explicit governance decision. This "cross-major" continued ICM-compatibility is recorded as an annotation on the current pair in the ICM-compatibility matrix.
-- for API versions that do rely on the impacted ICM design info, a new API version MUST be released. This new pair will be added to the ICM-compatibility matrix.
-
 Example: `x-camara-min-icm: 1.2.0` declared in an API definition means that the API version depends on ICM design info from ICM version 1.2.0 onward. The definition is guaranteed ICM-compatible with any Supported or Deprecated ICM version ≥ 1.2.0 with the same major version number (e.g. with 1.2.1, 1.3.0, but not with 2.0.0). Whether an API version remains ICM-compatible with a subsequent major ICM version 2.0.0 is a governed assessment made at the time of the ICM 2.0.0 public version release.
 
-# 3 API designer responsibilities
+# 2 API Sub Project responsibilities
 
-Per [Maintaining ICM-compatibility](#33-maintaining-icm-compatibility), an API designer MUST release an update of the API version when it is no longer ICM-compatible. This incompatibility may be due to:
+To maintain ICM-compatibility, an API Sub Project MUST release an update of the API version when it is no longer ICM-compatible. This incompatibility may be due to:
 
-- Lifecycle state change of the referenced ICM version to Retired or Revoked. API designers MUST release a new API version referencing a Supported ICM version in its `x-camara-min-icm` field.
+- Lifecycle state change of the referenced ICM version to Retired or Revoked. API Sub Projects MUST release a new API version referencing a Supported ICM version in its `x-camara-min-icm` field.
 - Availability of a new major ICM version with changes that break either or both:
   - API version ICM-compatibility — affecting ICM design info (scope format, securitySchemes syntax, schemas, operations): API designers MUST release a new API version compatible with the new major ICM version. This new API version MUST set the new major ICM version in its `x-camara-min-icm` field.
   - API deployment ICM-compatibility — affecting ICM deployment info (auth flows, grant types, assertion format and lifetime, token processing): No need to release a new API version. Maintaining API deployment ICM-compatibility is the responsibility of API Providers and API Consumers.
 - Availability of a new major ICM version with no impact on ICM design or deployment info:
-  - API designers MUST assess the ICM-compatibility with the new major ICM version (based on the ICM release notes).
+  - API Sub Projects MUST assess the ICM-compatibility with the new major ICM version (based on the ICM release notes).
 
-# 4 Determining the `x-camara-min-icm` value
+# 3 Determining the `x-camara-min-icm` value
 
 At each API version public release (new major, minor, or patch), the API Sub Project determines the value using the following formula:
 
@@ -60,11 +52,11 @@ x-camara-min-icm = max (
 
 Example:
 
-- lowest Supported ICM version at API version public release (patched): v1.0.2
-- lowest Supported ICM version containing all features this API's definition requires: v2.1.0
-- lowest ICM version required by the Commonalities version declared in `x-camara-commonalities`: v2.0.0
+- lowest Supported ICM version at API version public release (patched): 1.0.2
+- lowest Supported ICM version containing all features this API's definition requires: 2.1.0
+- lowest ICM version required by the Commonalities version declared in `x-camara-commonalities`: 2.0.0
 
--> **x-camara-min-icm: 2.1.0**  (== max (v1.0.2, v2.1.0, v2.0.0))
+-> **x-camara-min-icm: 2.1.0**  (== max (1.0.2, 2.1.0, 2.0.0))
 
 
 For APIs with no ICM-version-specific feature dependencies beyond what Commonalities mandates, the second element is not applicable. This reduces the formula to `max (lowest Supported ICM version at API version public release, lowest ICM version required by the Commonalities version declared in x-camara-commonalities)`. 
@@ -72,18 +64,17 @@ Therefore, this formula ensures that releasing a new version of such an API alwa
 
 Example:
 
-- lowest Supported ICM version at API version public release (not patched): v1.0.0
+- lowest Supported ICM version at API version public release (not patched): 1.0.0
 - lowest Supported ICM version containing all features this API's definition requires: N/A
-- lowest ICM version required by the Commonalities version declared in `x-camara-commonalities`: v2.0.0
+- lowest ICM version required by the Commonalities version declared in `x-camara-commonalities`: 2.0.0
 
--> **x-camara-min-icm: 2.0.0**  (== max (v1.0.0, N/A, v2.0.0))
+-> **x-camara-min-icm: 2.0.0**  (== max (1.0.0, N/A, 2.0.0))
 
-# 5 CAMARA validation support
+# 4 CAMARA validation support
 
-A CAMARA linting rule, run at API version release, reads the current ICM lifecycle state (from the latest ICM version's release notes) and verifies:
+The ICM-compatibility matrix records which pairs (API version, ICM version) are ICM-compatible. It is published by Release Management. This matrix is updated each time a new ICM version is released.
+
+To know if an API version has become ICM-incompatible, a CAMARA linting rule, run at API version release, reads the current ICM lifecycle state and verifies:
 1. `x-camara-min-icm` is present in the API definition.
 2. Its value is a syntactically valid SemVer 2.0 version.
 3. The value refers to a Supported ICM version at API version public release.
-
-This rule depends on the ICM lifecycle state being published in machine-readable form (see [Publication of lifecycle state](#541-publication-of-lifecycle-state)).
-
