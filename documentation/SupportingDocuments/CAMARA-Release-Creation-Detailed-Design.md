@@ -30,7 +30,7 @@ This document details the **release creation process** for CAMARA API repositori
 - **Cheap retries**: Discarding and recreating snapshots is fast and normal
 - **Clear accountability**: Explicit commands with audit trail
 - **Reduced confusion**: One active snapshot per release, clear state labels
-- **Human control**: Humans approve and merge the Release PR; for public and maintenance releases they also publish the draft
+- **Human control**: Humans approve and merge the Release PR; for public and maintenance releases they also publish the draft GitHub Release
 - **One-step happy path**: Single `/create-snapshot` command validates and creates the snapshot branch, the release-review branch, and the Release PR
 
 ### Deviations from Current Concept
@@ -246,7 +246,7 @@ These refinements are **compatible extensions** to the concept. A change request
 
 ### 2.7 Automation Creates, Codeowner Publishes
 
-**Principle:** Automation creates the release. For public and maintenance releases it creates a draft, and codeowners explicitly approve final publication and tag creation. Pre-releases are published on the Release PR merge.
+**Principle:** Automation creates the release. For public and maintenance releases it creates a draft, and codeowners explicitly approve final publication and tag creation. Pre-releases are published automatically on the Release PR merge.
 
 **Addresses:** R3, G3
 
@@ -254,7 +254,7 @@ These refinements are **compatible extensions** to the concept. A change request
 - Automation ensures consistency of artifacts
 - Codeowner checkpoint before a public or maintenance release
 - Clear accountability for publication decision
-- The `release-tag-protection` ruleset restricts the creation of release tags to the release automation, so a draft cannot be published from the GitHub UI
+- The `release-tag-protection` ruleset restricts the creation of release tags to the release automation, so a draft cannot be published manually from the GitHub UI
 - Tag `rX.Y` only created at final publication (no extensions)
 
 ---
@@ -340,9 +340,9 @@ The release automation workflow synchronizes the Release Issue when triggered by
 | NOT_PLANNED | `target_release_type ≠ none` | PLANNED | Automation updates labels |
 | SNAPSHOT ACTIVE | `/discard-snapshot <reason>` | PLANNED | Reason required |
 | SNAPSHOT ACTIVE | Merge Release PR | DRAFT READY | Public and maintenance releases |
-| SNAPSHOT ACTIVE | Merge Release PR | PUBLISHED | Pre-releases; creates tag `rX.Y`, closes issue |
+| SNAPSHOT ACTIVE | Merge Release PR | PUBLISHED | Pre-releases, published automatically; creates tag `rX.Y`, closes issue |
 | DRAFT READY | `/delete-draft <reason>` | PLANNED | Reason required |
-| DRAFT READY | Publish release | PUBLISHED | Creates tag `rX.Y`, closes issue |
+| DRAFT READY | `/publish-release --confirm rX.Y` | PUBLISHED | Creates tag `rX.Y`, closes issue |
 
 **Blocked transitions:**
 
@@ -458,7 +458,7 @@ When a Release Issue is closed or doesn't exist, automation creates a new one un
 | Release Issue | One per `rX.Y` | UI, trigger surface, audit trail | Created → closed (PUBLISHED or NOT_PLANNED) or kept open in NOT_PLANNED |
 | Snapshot branch | `release-snapshot/rX.Y-<shortsha>` | Mechanical changes (automation-owned) | Created → deleted on discard, on draft release deletion or after release tag |
 | `release-metadata.yaml` | On snapshot branch | Authoritative snapshot record | Created (auto-generated) with snapshot; source of truth for this release |
-| Release-review branch | `release-review/rX.Y-<shortsha>` | Reviewable content (human-owned) | Created → kept for reference; deleted manually if no longer needed |
+| Release-review branch | `release-review/rX.Y-<shortsha>` | Reviewable content (human-owned) | Created → deleted at publication; renamed to `…-preserved` on discard or on draft release deletion |
 | Release PR | PR: release-review → snapshot | CHANGELOG review | Created → merged or closed |
 | Draft release | GitHub Releases | Pre-publication artifact | Created after Release PR merge |
 | Published release | GitHub Releases + tag `rX.Y` | Final artifact | Tag created at publication |
@@ -546,7 +546,7 @@ Merge Release PR into snapshot
        ↓
 Public or maintenance release: automation creates draft release (no tag yet),
 then codeowner: /publish-release --confirm r4.1
-Pre-release: publication starts directly
+Pre-release: publication starts automatically
        ↓
 Automation commits finalization (release_date) to snapshot
        ↓
@@ -1192,7 +1192,7 @@ Automation creates a PR to sync release artifacts back to main.
 | `release/rX.Y` | Kept (protected pointer to tag commit) |
 | `pre-release/rX.Y` | Kept (deletable by codeowners when superseded) |
 
-**MVP note:** The review branch may already have been deleted by a codeowner before publication. If it still exists, MVP renames it to `release-review/rX.Y-{sha}-published` instead of deleting.
+**Note:** The release-review branch may already have been deleted by a codeowner before publication.
 
 ### 8.5 Release Issue Closure
 

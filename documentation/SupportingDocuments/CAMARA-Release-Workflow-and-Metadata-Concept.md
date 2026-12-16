@@ -213,7 +213,7 @@ The release finalization follows a two-phase process:
 
 After approval and Release PR merge to snapshot branch, the release type decides how publication starts:
 
-- **Pre-releases** (`pre-release-alpha`, `pre-release-rc`): the merge publishes the release directly.
+- **Pre-releases** (`pre-release-alpha`, `pre-release-rc`): the merge publishes the release automatically.
 - **Public and maintenance releases**: automation creates a draft GitHub Release (no tag yet). The codeowner reviews the draft (description from CHANGELOG, assets) and **publishes** via `/publish-release --confirm <tag>`.
 
 Publication then:
@@ -227,7 +227,7 @@ Publication then:
    - Generated documentation
    - Release metadata files
 
-**Note:** Tag `rX.Y` is only created at publication. For public and maintenance releases, the draft provides a codeowner checkpoint before publication; pre-releases rely on the Release PR approvals. The `release-tag-protection` ruleset restricts the creation of release tags to the release automation, so a draft cannot be published from the GitHub UI.
+**Note:** Tag `rX.Y` is only created at publication. For public and maintenance releases, the draft provides a codeowner checkpoint before publication; pre-releases rely on the Release PR approvals. The `release-tag-protection` ruleset restricts the creation of release tags to the release automation, so a draft cannot be published manually from the GitHub UI.
 
 **Rationale:**
 - Provides traceable, repeatable state for each tagged release
@@ -394,7 +394,7 @@ Each release attempt gets its own **temporary** snapshot branch (SHA-based namin
 2. **Preparation**: Automation sets versions, updates metadata on snapshot branch; creates release-review branch for CHANGELOG
 3. **Review**: Release PR merges reviewable content from release-review branch into snapshot branch
 4. **Draft**: After PR merge, draft release is created (public and maintenance releases only)
-5. **Publication**: Codeowner publishes the draft, or the PR merge publishes a pre-release → tag `r4.1` is created
+5. **Publication**: Codeowner publishes the draft, or the PR merge publishes a pre-release automatically → tag `r4.1` is created
 6. **Deletion**: After tagging, snapshot branch is deleted (the tag preserves the release)
 
 ```

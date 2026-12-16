@@ -33,13 +33,13 @@ These are independent numbering systems.
 
 **Release PR:** Pull request for reviewing release documentation.
 
-**Draft release:** Prepared but unpublished GitHub release. Created for public and maintenance releases only; pre-releases are published on the merge of the Release PR.
+**Draft release:** Prepared but unpublished GitHub release. Created for public and maintenance releases only; pre-releases are published automatically on the merge of the Release PR.
 
 **Release tag:** Git tag marking a published release (e.g., `r4.1`).
 
 **Release pointer branch:** A branch (`release/rX.Y` for public releases, `pre-release/rX.Y` for pre-releases) created by the automation at the release tag commit. Prevents the GitHub "commit does not belong to any branch" warning when browsing the tag tree view.
 
-**Release-review branch:** An editable branch created by the automation at snapshot time, named `release-review/rX.Y-<snapshot-id>`. The `CHANGELOG-rX.md` is completed here during release review. This branch is deleted by the automation when the release is published.
+**Release-review branch:** An editable branch created by the automation at snapshot time, named `release-review/rX.Y-<snapshot-id>`. The `CHANGELOG-rX.md` is completed here during release review. This branch is deleted by the automation when the release is published, automatically or with `/publish-release`.
 
 **Pr-to-main branch:** The source branch for the post-release sync PR, named `pr-to-main/rX.Y`. Created automatically on publish to carry `CHANGELOG-rX.md` and the automation-updated `README.md` back to `main`. Codeowner deletes it after the sync PR is merged.
 

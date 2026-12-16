@@ -34,7 +34,7 @@ When you trigger a release, automation creates:
 | Merge post-release sync PR | Codeowner |
 | Reset attempt (`/discard-snapshot` or `/delete-draft`) | Codeowner |
 
-Pre-releases (alpha, rc) are published by the merge of the Release PR, without a draft release.
+Pre-releases (alpha, rc) are published automatically by the merge of the Release PR, without a draft release.
 
 ## Commands Reference
 
