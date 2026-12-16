@@ -1,6 +1,6 @@
 metadata:
-  last_updated: '2026-12-14T19:44:02Z'
-  last_checked: '2026-12-14T19:44:02Z'
+  last_updated: '2026-12-16T14:39:14Z'
+  last_checked: '2026-12-16T14:39:14Z'
   releases_master_updated: '2026-12-10T05:51:53.186Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
@@ -3538,14 +3538,15 @@ progress:
   target_release_tag: r1.1
   target_release_type: none
   dependencies:
-    commonalities_release: r3.4
-    identity_consent_management_release: r3.3
+    commonalities_release: r4.4
+    identity_consent_management_release: r4.2
   apis:
-  - api_name: placeholder-entry
+  - api_name: voice-notification
     target_api_version: 0.1.0
     target_api_status: draft
     main_contacts:
     - niu-chinauicom
+    - ChinaUnicomXiaoDongrui
   state: not_planned
   artifacts:
     snapshot_branch: null
@@ -3575,14 +3576,15 @@ progress:
   target_release_tag: r1.1
   target_release_type: none
   dependencies:
-    commonalities_release: r3.4
-    identity_consent_management_release: r3.3
+    commonalities_release: r4.4
+    identity_consent_management_release: r4.2
   apis:
-  - api_name: placeholder-entry
+  - api_name: voice-verification-code
     target_api_version: 0.1.0
     target_api_status: draft
     main_contacts:
     - niu-chinauicom
+    - ChinaUnicomXiaoDongrui
   state: not_planned
   artifacts:
     snapshot_branch: null
