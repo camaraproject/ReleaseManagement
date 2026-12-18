@@ -38,7 +38,7 @@ The process achieves these objectives through:
 | `target_api_status`    | Per-API target status for next release: `draft` (declared, basic validation), `alpha`, `rc`, `public`. Extension numbers are auto-calculated. |
 | `main_contacts`        | GitHub handles of code owners or maintainers (per API in `release-plan.yaml`). |
 | `main` branch          | Development branch. All content is work-in-progress (`version: wip`). |
-| Maintenance branch     | Long-lived branch for maintaining older release cycles (e.g., `maintenance-r3`). See Appendix for details. |
+| Maintenance branch     | Branch `maintenance/rX` for maintenance releases of release cycle `rX` after `main` has moved on to a later cycle (e.g., `maintenance/r3`). See Appendix for details. |
 | Snapshot branch        | Automation-owned branch per release attempt (e.g., `release-snapshot/r4.1-abc1234`). Contains mechanical changes. |
 | Release-review branch          | Human-editable branch for reviewable content (e.g., `release-review/r4.1-abc1234`). Codeowners commit directly; others submit PRs from forks. Eventually merged into snapshot branch via Release PR. |
 | Release PR              | Pull request from release-review branch to snapshot branch to finalize documentation. |
@@ -94,7 +94,7 @@ apis:
   - `pre-release-alpha`: All APIs at alpha or higher (rc or public) (mix of alpha/rc/public allowed)
   - `pre-release-rc`: Requires all APIs at rc or public status (e.g., M3 milestone for meta-releases)
   - `public-release`: Requires all APIs at public status
-  - `maintenance-release`: For maintenance/hotfix releases from maintenance branches
+  - `maintenance-release`: For maintenance/hotfix releases of a release cycle that has a public release, from `main` or a maintenance branch
 - CI validates that target API statuses match the declared repository target release type.
 
 ### 2. `release-metadata.yaml` (on snapshot branch)
@@ -266,15 +266,17 @@ After release is tagged and published:
 
 ### Step 6: Maintenance and Patch Releases
 
-For critical fixes and security patches on older release cycles:
+For critical fixes and security patches of a release cycle that has a public release:
 
-- **Maintenance branches** (`maintenance-r3`) are created from the last commit included in that release cycle
-- Patches are developed and tested on the maintenance branch
-- Set `target_release_type: maintenance-release` in the maintenance branch's `release-plan.yaml`
-- Follow steps 2-5 above, but create snapshot from maintenance branch instead of `main`
-- Maintenance releases (r3.4, r3.5) contain only bug fixes, no new features
+- Set `target_release_type: maintenance-release` (or `pre-release-rc` for a release candidate of the patch) with the next tag of the cycle, `rX.(N+1)`, and patch versions of the APIs
+- **From `main`** while no release of a later cycle is published, no `maintenance/rX` branch exists, and `main` holds only changes meant for the maintenance release
+- **On `maintenance/rX`** otherwise, or when the maintenance release contains changes that are not meant for `main`:
+  - `main` first plans a tag of a later cycle in its `release-plan.yaml` (`target_release_type: none` is enough), so that `main` and the maintenance branch never plan the same cycle
+  - A codeowner creates the branch with the `workflow_dispatch` action `create-maintenance-branch` of the release automation; it starts at the `src_commit_sha` of the newest public or maintenance release of the cycle, with `release-plan.yaml` parked at the next tag and `target_release_type: none`
+  - The first PR into the branch plans the release; steps 2-5 above then run on the branch, with its own Release Issue
+- Maintenance releases contain only bug fixes, no new features
 
-See Appendix for detailed branching diagrams and maintenance strategy.
+User documentation: [Maintenance Releases](../release-process/maintenance-releases.md). See Appendix for branching diagrams.
 
 ## Summary of Benefits
 
@@ -381,13 +383,13 @@ For those newer to Git, here's how branches and tags relate in the CAMARA releas
 - **Tag**: A permanent marker on a specific commit, used to mark releases
 - **Snapshot branch**: A temporary, automation-owned branch for preparing a specific release attempt
 - **Release-review branch**: A temporary branch for reviewable content, merged into the snapshot branch
-- **Maintenance branch**: A long-lived branch for maintaining older releases (e.g., `maintenance-r3`)
+- **Maintenance branch**: A branch for maintenance releases of an older release cycle (e.g., `maintenance/r3`)
 
 ### Snapshot Branch Lifecycle
 
 Each release attempt gets its own **temporary** snapshot branch (SHA-based naming allows multiple attempts):
 
-1. **Creation**: Snapshot branch `release-snapshot/r4.1-abc1234` is created from `main` (or `maintenance-rX` for patches)
+1. **Creation**: Snapshot branch `release-snapshot/r4.1-abc1234` is created from `main` (or `maintenance/rX` for patches)
 2. **Preparation**: Automation sets versions, updates metadata on snapshot branch; creates release-review branch for CHANGELOG
 3. **Review**: Release PR merges reviewable content from release-review branch into snapshot branch
 4. **Draft**: After PR merge, draft release is created
@@ -404,12 +406,12 @@ main ────┬──[src/4.1]──────┬──[src/4.2]───
 
 ### Maintenance Branches
 
-For maintaining older release cycles after new major releases:
+For maintaining older release cycles after `main` has moved on to a later cycle:
 
 ```
 main ──────┬────────────────────────────► r5.x development
            │
-           └─maintenance-r3─────┬──────► r3.x maintenance (r3.4, r3.5...)
+           └─maintenance/r3─────┬──────► r3.x maintenance (r3.4, r3.5...)
                                  │
                                  └─release-snapshot/r3.4-xyz7890
                                       ↓
@@ -417,8 +419,9 @@ main ──────┬──────────────────
 ```
 
 **Creation strategy**:
-- Created from the last commit on `main` that was included in the release cycle to maintain
-- Named `maintenance-rX` where X is the release cycle (e.g., r3 for r3.1, r3.2, r3.3...)
+- Created by the release automation (`workflow_dispatch` action `create-maintenance-branch`) at the `src_commit_sha` of the newest public or maintenance release of the cycle
+- Precondition: `release-plan.yaml` on `main` plans a tag of a later cycle
+- Named `maintenance/rX` where X is the release cycle (e.g., r3 for r3.1, r3.2, r3.3...)
 - Used for maintenance releases (r3.4, r3.5) containing API bug fixes
 - New API minor versions go into new release cycles on `main`
 

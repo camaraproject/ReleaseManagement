@@ -275,7 +275,7 @@ These refinements are **compatible extensions** to the concept. A change request
 
 **Discard vs. Delete:** If no GitHub draft release exists, snapshot branches are *discarded*. Once a draft release exists, the draft release can be *deleted*, in which case the automation also discards the related snapshot branch.
 
-**Maintenance releases:** For maintenance releases, the same state model applies but starting from the relevant maintenance branch (e.g., `maintenance-r3`) instead of from `main`; states and commands are unchanged.
+**Maintenance releases:** Maintenance releases come from `main` or from a maintenance branch (e.g., `maintenance/r3`). On a maintenance branch the same state model applies, starting from that branch instead of from `main`; states and commands are unchanged, and the branch has its own Release Issue.
 
 ### 3.2 Release States
 
@@ -1128,15 +1128,15 @@ This section describes automated actions that occur after release publication.
 
 ### 8.1 Reference Tag
 
-A reference tag marks the branch point on main for potential maintenance branch creation.
+A reference tag marks the source commit of a release on its base branch (`main` or `maintenance/rX`).
 
 | Aspect | Specification |
 |--------|---------------|
 | Format | `source/rX.Y` (e.g., `source/r4.1`) |
-| Target | `src_commit_sha` on main branch |
+| Target | `src_commit_sha` on the base branch |
 | Created | During `/publish-release` execution |
 
-**Purpose:** Enables future `git checkout -b maintenance/r4 source/r4.1` without commit archaeology.
+**Purpose:** Makes the source commit of a release visible in the branch history, e.g. for comparing releases. Maintenance branches are created by the release automation (`create-maintenance-branch`) from `src_commit_sha`, not from this tag.
 
 **Normative requirements:**
 - The `source/rX.Y` tag is a convenience pointer only
@@ -1253,7 +1253,9 @@ A future safeguard may control how open pull requests affect snapshot creation.
 
 **Rationale:** Makes intent explicit when releasing despite ongoing work. Allows teams to encode policy by marking PRs as draft. Keeps MVP lean while supporting stricter future governance.
 
-### 10.3 Explicit Base Branch Selection (Maintenance Releases)
+### 10.3 Explicit Base Branch Selection (Maintenance Releases) — superseded
+
+> **Superseded.** Maintenance releases were implemented without this option: the base branch of a run is derived from the release tag (`maintenance/rX` for a tag of cycle `rX` once that branch exists, otherwise `main`), so `/create-snapshot` takes no `--base-branch`. See [Maintenance branches](https://github.com/camaraproject/tooling/blob/v1-rc2/release_automation/docs/technical-architecture.md#34-maintenance-branches) in the tooling technical architecture. The original proposal follows for reference.
 
 For future support of maintenance releases, the base branch could be specified explicitly.
 
@@ -1264,7 +1266,7 @@ For future support of maintenance releases, the base branch could be specified e
 **Proposed UX (future):**
 - The Release Issue template may include a field for the intended base branch (default: `main`) for human coordination
 - The **authoritative branch selection happens at execution time**, e.g.:
-  - `/create-snapshot --base-branch maintenance-r3`
+  - `/create-snapshot --base-branch maintenance/r3`
 
 **Rationale:** Keeps execution explicit and reproducible. Prevents hidden state in the issue. Supports maintenance releases without duplicating the state model.
 
