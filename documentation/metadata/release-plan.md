@@ -4,7 +4,7 @@ This document explains how to use `release-plan.yaml` to declare your release in
 
 ## Purpose
 
-The `release-plan.yaml` file declares your **intent** for the next release. It is edited by codeowners on `main` and validated automatically.
+The `release-plan.yaml` file declares your **intent** for the next release. It is edited by codeowners on `main`, or on a maintenance branch `maintenance/rX` for a [maintenance release](../release-process/maintenance-releases.md), and validated automatically.
 
 
 ## Structure
@@ -64,6 +64,8 @@ dependencies:
 ```
 
 Use **release tags** (e.g., `r4.2`), not documentation versions.
+
+A `public-release` or `maintenance-release` must use public versions of Commonalities and ICM, not alpha versions or release candidates. CAMARA Validation does not check this yet. For the releases a maintenance release can move to, see [Maintenance Releases](../release-process/maintenance-releases.md#commonalities-and-icm-releases).
 
 ## Seeded From (Repository Splits)
 

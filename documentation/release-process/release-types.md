@@ -9,7 +9,7 @@ This page describes release types and constraints. Guidance on how to release is
 | `pre-release-alpha` | Early feedback | `alpha` or higher |
 | `pre-release-rc` | Release candidate | `rc` or higher |
 | `public-release` | Production-ready | `public` only |
-| `maintenance-release` | Patch release | `public` only |
+| `maintenance-release` | Patch of a release cycle that has a public release | `public` only |
 
 ## API Status Levels
 
@@ -27,12 +27,13 @@ This page describes release types and constraints. Guidance on how to release is
 | Initial | `0.y.z` | Optional | May occur |
 | Stable | `x.y.z` (x≥1) | Required | Major versions only |
 
-## Maintenance Releases
+## Public and Maintenance Releases
 
-Maintenance releases provide patches to existing public releases:
+API versions are `public` in both. The release type depends on the position in the release cycle:
 
-- Bug fixes and security patches only
-- Based on a maintenance branch (`maintenance-rX`)
-- Patch version increment only (e.g., `1.0.0` → `1.0.1`)
+- The public release is the first release of a release cycle `rX` with public API versions.
+- Every later release of `rX` is a maintenance release, also when it is released from `main`. A release candidate of a patch is a `pre-release-rc`.
+
+Maintenance releases provide bug fixes and security patches, normally with patch versions only (e.g., `1.0.0` → `1.0.1`). They are released from `main` or from a maintenance branch `maintenance/rX`.
 
 → [Maintenance release details](maintenance-releases.md)

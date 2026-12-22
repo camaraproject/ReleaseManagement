@@ -2,6 +2,10 @@
 
 This guide walks you through releasing an API repository in CAMARA.
 
+> **Note:** This guide describes Release Automation `v1-rc`. Repositories piloting `v1-rc2`: see the [v1-rc2 preview](https://github.com/camaraproject/tooling/blob/main/documentation/v1-rc2-preview.md) for the differences.
+
+For a patch of a release cycle that already has a public release, start with [Maintenance Releases](maintenance-releases.md).
+
 ## Quick Process Overview
 
 - [ ] Update `release-plan.yaml`
@@ -118,6 +122,9 @@ This phase is ongoing until you decide to release.
   1. Post `/delete-draft <reason>` on the Release Issue
   2. Fix the issue on `main`
   3. Post `/create-snapshot` to start fresh
+- Steps after the publication failed, for example no post-release sync PR was opened and the Release Issue stays open (**requires `v1-rc2`**, see the [v1-rc2 preview](https://github.com/camaraproject/tooling/blob/main/documentation/v1-rc2-preview.md)):
+  1. Post `/sync-issue` on the Release Issue, or run the workflow (**Actions** → **CAMARA Release Automation** → **Run workflow**) on the release's branch with action `sync-issue`
+  2. Release Automation repeats the failed steps and closes the Release Issue
 
 ---
 
@@ -142,6 +149,7 @@ This section is a summary only. For explanations, see the sections above.
 | `/discard-snapshot <reason>` | Problem found during review | Returns to start |
 | `/delete-draft <reason>` | Problem found in draft | Returns to start |
 | `/publish-release --confirm rX.Y` | Ready to publish | Publishes the release |
+| `/sync-issue` | Release Issue out of date, or steps after the publication failed | Updates the Release Issue; repeats failed steps after the publication (requires `v1-rc2`) |
 
 | Release State | Meaning | Next step |
 |-------|---------|-----------|
