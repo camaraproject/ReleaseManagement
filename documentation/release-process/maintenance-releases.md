@@ -28,7 +28,7 @@ You can do a maintenance release from `main` (Option A) or on a maintenance bran
 **What you do:**
 
 1. If a release of the next cycle is in progress on `main`, return it to PLANNED with `/discard-snapshot <reason>` or `/delete-draft <reason>`. A plan for the next cycle that is not published yet can be changed.
-2. Plan the maintenance release in [`release-plan.yaml`](../metadata/release-plan.md) on `main`: the next tag of the cycle (for example `r4.3`) and `target_release_type: maintenance-release`.
+2. Plan the maintenance release in [`release-plan.yaml`](../metadata/release-plan.md) on `main`: the next tag of the cycle (for example `r4.3`) and `target_release_type: maintenance-release`. Raise the patch version of the APIs you fix.
 3. Continue with the [release process](lifecycle.md).
 
 ### Option B: On `maintenance/rX`
@@ -37,7 +37,7 @@ You can do a maintenance release from `main` (Option A) or on a maintenance bran
 
 1. Plan a tag of the next cycle in `release-plan.yaml` on `main`, for example `target_release_tag: r5.1`. `target_release_type: none` is enough. `main` and the maintenance branch must not plan the same cycle, so this comes first.
 2. Create the maintenance branch `maintenance/rX`: **Actions** → **CAMARA Release Automation** → **Run workflow** on `main`, action `create-maintenance-branch`, cycle `rX` (for example `r4`). This needs write access.
-3. Plan the maintenance release with a PR on `maintenance/rX` that sets `target_release_type: maintenance-release` in [`release-plan.yaml`](../metadata/release-plan.md). Do the fixes with their own PRs on `maintenance/rX`.
+3. Plan the maintenance release with a PR on `maintenance/rX` that sets `target_release_type: maintenance-release` in [`release-plan.yaml`](../metadata/release-plan.md) and raises the patch version of the APIs you fix. Do the fixes with their own PRs on `maintenance/rX`.
 4. Continue with the [release process](lifecycle.md) on the Release Issue of the branch.
 
 **What you see:**
