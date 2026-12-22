@@ -2,12 +2,43 @@
 
 ## Table of Contents
 
+- **[r4.2](#r42)**
 - **[r4.1](#r41)**
 - **[r3.1](#r31)**
 - **[r2.2](#r22)**
 - **[r2.1](#r21)**
 - **[r1.2](#r12)**
 - **[r1.1](#r11)**
+
+# r4.2
+
+## Release Notes
+
+**This release captures the Release Management documents with version 0.6.0 at
+the conclusion of the Sync26 meta-release (milestone M6).**
+
+It adds the documentation of maintenance releases, the governance of ICM
+versions and their compatibility with API versions, and the refinements of the
+release process made during Sync26. The release progress data shows the public
+releases of all 54 Sync26 APIs.
+
+The documentation describes Release Automation `v1-rc`. Content that requires
+`v1-rc2`, such as the maintenance releases page, is marked.
+
+### Added
+
+* Add the supporting document on ICM version lifecycle and API compatibility governance by @tanjadegroot and @hdamker in https://github.com/camaraproject/ReleaseManagement/pull/545
+* Add the optional `seeded_from` section to the `release-plan.yaml` schema and documentation, for APIs that move to a new repository and continue their pre-release version numbers, by @hdamker in https://github.com/camaraproject/ReleaseManagement/pull/660
+* Add the convention for recording release review findings to the API readiness checklist by @hdamker in https://github.com/camaraproject/ReleaseManagement/pull/651
+* Add the release process update presentation for the TSC of 2026-12-17 by @hdamker in https://github.com/camaraproject/ReleaseManagement/pull/787
+
+### Changed
+
+* Rewrite the maintenance releases page for codeowners, covering releases from `main` or a `maintenance/rX` branch and the rules for Commonalities, ICM, and API versions; define the release cycle in the terminology; add the optional `repository.base_branch` field to the release metadata schema by @hdamker in https://github.com/camaraproject/ReleaseManagement/pull/788
+* Describe the README Release Information as part of the release snapshot, so that only the CHANGELOG is edited during the release review, by @hdamker in https://github.com/camaraproject/ReleaseManagement/pull/654
+* Update release progress tracker data to the conclusion of Sync26 through Release Collector bot updates
+
+**Full Changelog**: https://github.com/camaraproject/ReleaseManagement/compare/r4.1...r4.2
 
 # r4.1
 
