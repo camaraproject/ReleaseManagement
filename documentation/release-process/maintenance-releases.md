@@ -6,7 +6,7 @@ A maintenance release patches a release cycle `rX` that already has a public rel
 
 ## When to Use
 
-| Use a maintenance release | Don't use |
+| Use a maintenance release for | Don't use it for |
 | --- | --- |
 | Critical bug fix | New features |
 | Security vulnerability | Enhancements |
@@ -20,7 +20,7 @@ You can do a maintenance release from `main` (Option A) or on a maintenance bran
 
 | | Option A: from `main` | Option B: on `maintenance/rX` |
 | --- | --- | --- |
-| Possible when | No release of a later cycle is published, `maintenance/rX` does not exist, and `main` holds only changes meant for the maintenance release | The newest release of `rX` is a public or maintenance release created by Release Automation |
+| Possible when | No release of a later cycle is published, `maintenance/rX` does not exist, and `main` holds only changes meant for the maintenance release | Always, once `main` plans a later release cycle (step 1 of Option B). For exceptions, see "What can block you" below |
 | Choose it when | `main` has not moved on | `main` already has changes for the next cycle, a later cycle has a published release, or the maintenance release contains changes that are not meant for `main` |
 
 ### Option A: From `main`
@@ -36,20 +36,20 @@ You can do a maintenance release from `main` (Option A) or on a maintenance bran
 **What you do:**
 
 1. Plan a tag of the next cycle in `release-plan.yaml` on `main`, for example `target_release_tag: r5.1`. `target_release_type: none` is enough. `main` and the maintenance branch must not plan the same cycle, so this comes first.
-2. Create the branch: **Actions** → **CAMARA Release Automation** → **Run workflow** on `main`, action `create-maintenance-branch`, cycle `rX` (for example `r4`). This needs write access.
-3. Plan the maintenance release with a PR into `maintenance/rX` that sets `target_release_type: maintenance-release` in [`release-plan.yaml`](../metadata/release-plan.md). Bring in the fixes with their own PRs into `maintenance/rX`.
+2. Create the maintenance branch `maintenance/rX`: **Actions** → **CAMARA Release Automation** → **Run workflow** on `main`, action `create-maintenance-branch`, cycle `rX` (for example `r4`). This needs write access.
+3. Plan the maintenance release with a PR on `maintenance/rX` that sets `target_release_type: maintenance-release` in [`release-plan.yaml`](../metadata/release-plan.md). Do the fixes with their own PRs on `maintenance/rX`.
 4. Continue with the [release process](lifecycle.md) on the Release Issue of the branch.
 
 **What you see:**
 
-- The summary of the workflow run names the next step, or says why the branch was not created.
+- The summary of the workflow run names the next step, or says why the maintenance branch was not created.
 - `maintenance/rX` starts at the source commit of the release it patches. Its `release-plan.yaml` is set to the next tag of the cycle with `target_release_type: none`. No PR is opened.
 - After the plan PR is merged, the branch has its own Release Issue, for example "Release r4.3 (maintenance) on maintenance/r4". `main` keeps its own Release Issue for the next cycle.
 - After publication, post-release sync PRs carry `CHANGELOG-rX.md` into `maintenance/rX` and into `main`.
 
 **What can block you:**
 
-- The branch is not created if `main` still plans a tag of cycle `rX`, if the newest release of `rX` is a release candidate (finish it from `main` first with Option A), if that release was not created by Release Automation, or if `maintenance/rX` already exists.
+- The maintenance branch is not created if `main` still plans a tag of cycle `rX`, if the newest release of `rX` is a release candidate (finish it from `main` first with Option A), if that release was published without Release Automation, or if `maintenance/rX` already exists.
 - Changes to a maintenance branch need a pull request with code owner review.
 
 ## Commonalities, ICM and API Versions
