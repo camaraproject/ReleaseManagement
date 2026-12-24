@@ -1,6 +1,6 @@
 metadata:
-  last_updated: '2026-12-16T14:39:14Z'
-  last_checked: '2026-12-16T14:39:14Z'
+  last_updated: '2026-12-24T10:44:15Z'
+  last_checked: '2026-12-24T10:44:15Z'
   releases_master_updated: '2026-12-10T05:51:53.186Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
@@ -1466,34 +1466,21 @@ progress:
     - JoseMConde
     - Seralogar
     - Kevsy
-  state: snapshot_active
+  state: planned
   artifacts:
-    snapshot_branch: release-snapshot/r1.2-48642c4
-    release_pr:
-      number: 116
-      state: open
-      url: https://github.com/camaraproject/EdgeApplicationManagement/pull/116
-      created_at: '2026-11-26T10:33:27Z'
-      assignees:
-      - hdamker
-      review_decision: CHANGES_REQUESTED
-      codeowner_approved: false
-      codeowner_checked: 3
-      codeowner_total: 3
-      ready_for_review: true
-      rm_checked: 3
-      rm_total: 6
+    snapshot_branch: null
+    release_pr: null
     draft_release: null
     release_issue:
       number: 39
       url: https://github.com/camaraproject/EdgeApplicationManagement/issues/39
       created_at: '2026-06-05T12:05:06Z'
     review_history:
-      discarded_count: 9
+      discarded_count: 10
       last_reviewers:
-      - eric-murray
-      last_pr_url: https://github.com/camaraproject/EdgeApplicationManagement/pull/94
-      last_closed_at: '2026-11-19T15:35:35Z'
+      - hdamker
+      last_pr_url: https://github.com/camaraproject/EdgeApplicationManagement/pull/116
+      last_closed_at: '2026-12-23T15:22:19Z'
   published_context:
     latest_public_release: null
     newest_pre_release: r1.1
@@ -1518,8 +1505,6 @@ progress:
     apis:
     - api_name: edge-application-management
       api_version: 0.1.0-alpha.1
-  snapshot_api_versions:
-    edge-application-management: 0.1.0-rc.1
 - repository: EnergyFootprintNotification
   github_url: https://github.com/camaraproject/EnergyFootprintNotification
   release_track: meta-release
@@ -1714,29 +1699,21 @@ progress:
     - chenfr2-ChinaTelecom
     - XunliYang
     - rkandoi
-  state: snapshot_active
+  state: planned
   artifacts:
-    snapshot_branch: release-snapshot/r1.4-a1abbb4
-    release_pr:
-      number: 84
-      state: open
-      url: https://github.com/camaraproject/IoTDeviceManagement/pull/84
-      created_at: '2026-10-16T10:36:31Z'
-      assignees:
-      - eric-murray
-      review_decision: CHANGES_REQUESTED
-      codeowner_approved: false
-      codeowner_checked: 3
-      codeowner_total: 3
-      ready_for_review: true
-      rm_checked: 1
-      rm_total: 6
+    snapshot_branch: null
+    release_pr: null
     draft_release: null
     release_issue:
       number: 83
       url: https://github.com/camaraproject/IoTDeviceManagement/issues/83
       created_at: '2026-10-16T10:32:52Z'
-    review_history: null
+    review_history:
+      discarded_count: 1
+      last_reviewers:
+      - eric-murray
+      last_pr_url: https://github.com/camaraproject/IoTDeviceManagement/pull/84
+      last_closed_at: '2026-12-23T08:04:14Z'
   published_context:
     latest_public_release: null
     newest_pre_release: r1.3
@@ -1763,8 +1740,6 @@ progress:
     apis:
     - api_name: esim-profile-management
       api_version: 0.1.0-rc.2
-  snapshot_api_versions:
-    esim-profile-management: 0.1.0-rc.3
 - repository: IoTNetworkOptimization
   github_url: https://github.com/camaraproject/IoTNetworkOptimization
   release_track: independent
