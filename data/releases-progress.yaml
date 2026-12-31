@@ -1,6 +1,6 @@
 metadata:
-  last_updated: '2026-12-24T10:44:15Z'
-  last_checked: '2026-12-24T10:44:15Z'
+  last_updated: '2026-12-31T11:19:12Z'
+  last_checked: '2026-12-31T11:19:12Z'
   releases_master_updated: '2026-12-10T05:51:53.186Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
@@ -1431,7 +1431,7 @@ progress:
     draft_release: null
     release_issue:
       number: 25
-      url: https://github.com/camaraproject/DeviceVisitLocation/issues/25
+      url: https://github.com/camaraproject/DeviceVisitedLocations/issues/25
       created_at: '2026-12-14T01:35:30Z'
     review_history: null
   published_context:
