@@ -1,7 +1,7 @@
 metadata:
-  last_updated: '2026-12-31T11:19:12Z'
-  last_checked: '2026-12-31T11:19:12Z'
-  releases_master_updated: '2026-12-10T05:51:53.186Z'
+  last_updated: '2027-01-02T10:38:56Z'
+  last_checked: '2027-01-02T10:38:56Z'
+  releases_master_updated: '2026-12-31T09:49:12.328Z'
   schema_version: 1.7.0
   collector_version: 1.7.0
   repos_scanned: 64
@@ -1408,8 +1408,8 @@ progress:
       api_version: 1.1.0
   snapshot_api_versions:
     device-swap: 1.1.0
-- repository: DeviceVisitLocation
-  github_url: https://github.com/camaraproject/DeviceVisitLocation
+- repository: DeviceVisitedLocations
+  github_url: https://github.com/camaraproject/DeviceVisitedLocations
   release_track: independent
   target_release_tag: r1.1
   target_release_type: pre-release-alpha
